@@ -1,0 +1,10 @@
+# Build artifact (attached to GitHub Releases instead of committed to source)
+/main.js
+/main.js.map
+
+# Local user data & OS files
+data.json
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

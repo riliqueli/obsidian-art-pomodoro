@@ -1,0 +1,651 @@
+/* Art Pomodoro styles — adapts automatically to Skin Switcher body.skin-* classes */
+
+/* ---------- 通用变量（没开皮肤时用 Obsidian 自带的颜色） ---------- */
+.apomo-view, .apomo-modal {
+  --apomo-ink: var(--text-normal);
+  --apomo-muted: var(--text-muted);
+  --apomo-paper: var(--background-primary);
+  --apomo-paper2: var(--background-secondary);
+  --apomo-accent: var(--interactive-accent);
+  --apomo-on-accent: var(--text-on-accent);
+  --apomo-line: var(--background-modifier-border);
+  --apomo-c0: var(--interactive-accent);
+  --apomo-c1: var(--color-orange);
+  --apomo-c2: var(--color-blue);
+  --apomo-c3: var(--color-green);
+  --apomo-c4: var(--color-purple);
+  --apomo-c5: var(--text-faint);
+  --apomo-font: var(--font-interface);
+  --apomo-num: var(--font-interface);
+  --apomo-radius: 12px;
+  --apomo-stroke: 10;
+}
+
+/* ---------- 侧栏视图 ---------- */
+.apomo-view {
+  padding: 16px 14px 24px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-family: var(--apomo-font);
+  color: var(--apomo-ink);
+}
+.apomo-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.apomo-label { font-size: 13px; font-weight: 600; letter-spacing: .04em; }
+.apomo-skin-name { font-size: 11px; color: var(--apomo-muted); }
+
+.apomo-face { position: relative; display: grid; place-items: center; }
+.apomo-time {
+  font-family: var(--apomo-num);
+  font-variant-numeric: tabular-nums;
+  font-size: 44px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.apomo-svg { width: 100%; max-width: 220px; display: block; }
+.apomo-shape-ring .apomo-time, .apomo-shape-dial .apomo-time, .apomo-shape-enso .apomo-time {
+  position: absolute; inset: 0; display: grid; place-items: center;
+}
+.apomo-track { fill: none; stroke: var(--apomo-line); stroke-width: var(--apomo-stroke); }
+.apomo-arc {
+  fill: none; stroke: var(--apomo-accent); stroke-width: var(--apomo-stroke);
+  stroke-linecap: round; transition: stroke-dashoffset .9s linear;
+}
+.apomo-phase-break .apomo-arc { stroke: var(--apomo-c2); }
+.apomo-tick { stroke: var(--apomo-muted); stroke-width: 1; }
+.apomo-tick.is-big { stroke: var(--apomo-ink); stroke-width: 2; }
+.apomo-inner { fill: none; stroke: var(--apomo-line); stroke-width: 1; }
+.apomo-hand { stroke: var(--apomo-accent); stroke-width: 2; stroke-linecap: round; transition: transform .9s linear; }
+
+/* 横条 */
+.apomo-shape-bar { justify-items: stretch; gap: 10px; }
+.apomo-shape-bar .apomo-time { order: -1; font-size: 64px; }
+.apomo-bar { height: 14px; background: var(--apomo-line); overflow: hidden; }
+.apomo-bar-fill { height: 100%; background: var(--apomo-accent); transform-origin: left; transition: transform .9s linear; }
+.apomo-phase-break .apomo-bar-fill { background: var(--apomo-c2); }
+
+/* 方块（街机血条） */
+.apomo-shape-blocks { gap: 12px; }
+.apomo-blocks { display: grid; grid-template-columns: repeat(15, 1fr); gap: 3px; width: 100%; }
+.apomo-block { height: 16px; background: var(--apomo-line); }
+.apomo-block.is-on { background: var(--apomo-accent); }
+.apomo-phase-break .apomo-block.is-on { background: var(--apomo-c2); }
+
+/* 项目输入 */
+.apomo-project { display: flex; flex-direction: column; gap: 6px; }
+.apomo-project label { font-size: 12px; color: var(--apomo-muted); }
+.apomo-input { width: 100%; font-family: var(--apomo-font); }
+
+/* 按钮 */
+.apomo-buttons { display: flex; gap: 8px; }
+.apomo-btn { flex: 1; cursor: pointer; font-family: var(--apomo-font); }
+.apomo-btn-main { flex: 2; }
+.apomo-view .apomo-btn-main, .apomo-modal .apomo-btn-main { background: var(--apomo-accent); color: var(--apomo-on-accent); }
+
+/* 统计 */
+.apomo-stats { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--apomo-line); padding-top: 12px; }
+.apomo-stats-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.apomo-today { font-size: 13px; font-weight: 600; }
+.apomo-tabs { display: flex; gap: 4px; }
+.apomo-tab { font-size: 11px; padding: 2px 8px; height: auto; cursor: pointer; background: transparent; box-shadow: none; border: 1px solid var(--apomo-line); color: var(--apomo-muted); }
+.apomo-tab.is-active { border-color: var(--apomo-ink); color: var(--apomo-ink); }
+.apomo-chart { width: 100%; display: block; overflow: visible; }
+.apomo-axis { stroke: var(--apomo-line); stroke-width: 1; }
+.apomo-day { font-size: 10px; fill: var(--apomo-muted); text-anchor: middle; font-family: var(--apomo-font); }
+.apomo-day.is-today { fill: var(--apomo-ink); font-weight: 700; }
+.apomo-seg { rx: 2; }
+.apomo-legend { display: flex; flex-direction: column; gap: 6px; }
+.apomo-legend-row { display: grid; grid-template-columns: 10px 1fr auto; align-items: center; column-gap: 8px; row-gap: 3px; font-size: 12px; }
+.apomo-legend-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.apomo-legend-val { color: var(--apomo-muted); font-variant-numeric: tabular-nums; }
+.apomo-legend-bar { grid-column: 2 / 4; height: 3px; background: var(--apomo-line); overflow: hidden; }
+.apomo-legend-fill { height: 100%; transform-origin: left; }
+.apomo-swatch { width: 10px; height: 10px; border-radius: 2px; }
+.apomo-empty { font-size: 12px; color: var(--apomo-muted); }
+
+/* 六种颜色：柱子、色块、细条共用 */
+.apomo-seg.apomo-c0 { fill: var(--apomo-c0); } .apomo-seg.apomo-c1 { fill: var(--apomo-c1); }
+.apomo-seg.apomo-c2 { fill: var(--apomo-c2); } .apomo-seg.apomo-c3 { fill: var(--apomo-c3); }
+.apomo-seg.apomo-c4 { fill: var(--apomo-c4); } .apomo-seg.apomo-c5 { fill: var(--apomo-c5); }
+.apomo-swatch.apomo-c0, .apomo-legend-fill.apomo-c0 { background: var(--apomo-c0); }
+.apomo-swatch.apomo-c1, .apomo-legend-fill.apomo-c1 { background: var(--apomo-c1); }
+.apomo-swatch.apomo-c2, .apomo-legend-fill.apomo-c2 { background: var(--apomo-c2); }
+.apomo-swatch.apomo-c3, .apomo-legend-fill.apomo-c3 { background: var(--apomo-c3); }
+.apomo-swatch.apomo-c4, .apomo-legend-fill.apomo-c4 { background: var(--apomo-c4); }
+.apomo-swatch.apomo-c5, .apomo-legend-fill.apomo-c5 { background: var(--apomo-c5); }
+
+/* 状态栏 */
+.apomo-status { font-variant-numeric: tabular-nums; }
+.apomo-status.is-running { color: var(--interactive-accent); font-weight: 600; }
+.apomo-status.is-break { color: var(--text-muted); }
+
+/* ---------- 弹窗 ---------- */
+.apomo-modal { width: min(360px, 92vw); font-family: var(--apomo-font); color: var(--apomo-ink); text-align: center; animation: apomo-pop .32s cubic-bezier(.2, .9, .3, 1.2); }
+.apomo-modal .modal-content { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 8px 4px 2px; }
+.apomo-modal-mark { width: 56px; height: 56px; display: grid; place-items: center; font-size: 26px; font-weight: 700; background: var(--apomo-accent); color: var(--apomo-on-accent); border-radius: 50%; }
+.apomo-kind-next .apomo-modal-mark { background: var(--apomo-c2); }
+.apomo-modal-title { font-size: 22px; font-weight: 700; }
+.apomo-modal-body { font-size: 14px; color: var(--apomo-muted); line-height: 1.6; }
+.apomo-modal-buttons { display: flex; gap: 8px; width: 100%; margin-top: 6px; }
+@keyframes apomo-pop { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .apomo-modal { animation: none; } .apomo-arc, .apomo-bar-fill, .apomo-hand { transition: none; } }
+
+/* =====================================================================
+   1. 苹果毛玻璃：圆角卡片、半透明平涂、细圆环、柔和配色（不用大面积 blur）
+   ===================================================================== */
+.apomo-skin-glass {
+  --apomo-accent: var(--g-accent, var(--interactive-accent));
+  --apomo-c0: var(--g-accent, var(--interactive-accent));
+  --apomo-c1: var(--g-c1, #8fb8ff); --apomo-c2: var(--g-c2, #ffb3d1);
+  --apomo-c3: var(--g-c3, #b9a5ff); --apomo-c4: var(--g-c4, #9be7dc);
+  --apomo-radius: 18px;
+  --apomo-stroke: 7;
+  --apomo-num: "SF Pro Rounded", "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", sans-serif;
+}
+.apomo-view.apomo-skin-glass .apomo-face {
+  background: color-mix(in srgb, var(--background-primary) 55%, transparent);
+  border: 1px solid color-mix(in srgb, #ffffff 55%, transparent);
+  border-radius: 28px; padding: 18px;
+  box-shadow: 0 10px 30px -18px color-mix(in srgb, var(--apomo-c1) 80%, transparent);
+}
+.apomo-skin-glass .apomo-time { font-weight: 300; font-size: 46px; }
+.apomo-skin-glass .apomo-track { stroke: color-mix(in srgb, var(--apomo-c1) 35%, transparent); }
+.apomo-skin-glass .apomo-btn { border-radius: 999px; }
+.apomo-skin-glass .apomo-input { border-radius: 12px; }
+.apomo-skin-glass .apomo-seg { rx: 4; }
+.apomo-skin-glass .apomo-swatch { border-radius: 50%; }
+.apomo-skin-glass .apomo-legend-bar, .apomo-skin-glass .apomo-legend-fill { border-radius: 9px; }
+.apomo-modal.apomo-skin-glass { border-radius: 26px; background: color-mix(in srgb, var(--background-primary) 88%, transparent); border: 1px solid color-mix(in srgb, #ffffff 60%, transparent); }
+.apomo-modal.apomo-skin-glass .apomo-modal-mark { background: linear-gradient(135deg, var(--apomo-c1), var(--apomo-c3)); color: #fff; }
+.apomo-modal.apomo-skin-glass .apomo-modal-title { font-weight: 600; }
+
+/* =====================================================================
+   2. 现代潮酷：粗黑描边、错位硬阴影、Impact 大数字、撞色
+   ===================================================================== */
+.apomo-skin-hype {
+  --apomo-ink: var(--hy-ink, #0e0e10);
+  --apomo-accent: var(--hy-b, #ff4d9d);
+  --apomo-on-accent: var(--hy-on-b, #0e0e10);
+  --apomo-c0: var(--hy-a, #d4f55c); --apomo-c1: var(--hy-b, #ff4d9d);
+  --apomo-c2: var(--hy-c, #3d5afe); --apomo-c3: var(--hy-d, #ff8a1f);
+  --apomo-c4: #0e0e10; --apomo-c5: #9a9a9a;
+  --apomo-line: #0e0e10;
+  --apomo-num: var(--hy-display, Impact, sans-serif);
+}
+.apomo-view.apomo-skin-hype { color: var(--text-normal); }
+.apomo-view.apomo-skin-hype .apomo-face {
+  background: var(--apomo-c0); color: var(--hy-on-a, #0e0e10);
+  border: 3px solid #0e0e10; box-shadow: 6px 6px 0 #0e0e10; padding: 14px 14px 16px;
+  transform: rotate(-1.2deg);
+}
+.apomo-skin-hype .apomo-time { font-size: 78px; font-weight: 400; letter-spacing: .01em; }
+.apomo-skin-hype .apomo-bar { height: 18px; border: 3px solid #0e0e10; background: #fff; }
+.apomo-skin-hype .apomo-bar-fill { background: repeating-linear-gradient(-45deg, var(--apomo-c1) 0 8px, #0e0e10 8px 11px); }
+.apomo-skin-hype .apomo-label { font-family: var(--apomo-num); font-size: 18px; letter-spacing: .06em; text-transform: uppercase; background: #0e0e10; color: var(--apomo-c0); padding: 2px 8px; }
+.apomo-skin-hype .apomo-btn { border: 3px solid #0e0e10; border-radius: 0; box-shadow: 3px 3px 0 #0e0e10; font-weight: 800; }
+.apomo-skin-hype .apomo-btn:active { transform: translate(3px, 3px); box-shadow: none; }
+.apomo-skin-hype .apomo-btn-main { background: var(--apomo-c1); color: var(--hy-on-b, #0e0e10); }
+.apomo-skin-hype .apomo-input { border: 3px solid #0e0e10; border-radius: 0; }
+.apomo-skin-hype .apomo-stats { border-top: 3px solid #0e0e10; }
+.apomo-skin-hype .apomo-seg { rx: 0; stroke: #0e0e10; stroke-width: 1.5; }
+.apomo-skin-hype .apomo-swatch { border-radius: 0; border: 2px solid #0e0e10; }
+.apomo-skin-hype .apomo-tab.is-active { background: #0e0e10; color: var(--apomo-c0); }
+.apomo-modal.apomo-skin-hype { border: 4px solid #0e0e10; border-radius: 0; box-shadow: 10px 10px 0 var(--apomo-c2); background: var(--apomo-c0); color: #0e0e10; }
+.apomo-modal.apomo-skin-hype .apomo-modal-mark { border-radius: 0; background: #0e0e10; color: var(--apomo-c0); transform: rotate(8deg); }
+.apomo-modal.apomo-skin-hype .apomo-modal-title { font-family: var(--apomo-num); font-size: 38px; font-weight: 400; letter-spacing: .03em; }
+.apomo-modal.apomo-skin-hype .apomo-modal-body { color: #0e0e10; }
+
+/* =====================================================================
+   3. 国际主义复古：网格、左对齐巨型数字、细线分割、单一强调色
+   ===================================================================== */
+.apomo-skin-swiss {
+  --apomo-ink: var(--sw-fg, #151515);
+  --apomo-paper: var(--sw-bg, #f1eee6);
+  --apomo-accent: var(--sw-accent, #d9261c);
+  --apomo-on-accent: var(--sw-on-accent, #fff);
+  --apomo-muted: color-mix(in srgb, var(--sw-fg, #151515) 55%, transparent);
+  --apomo-line: color-mix(in srgb, var(--sw-fg, #151515) 22%, transparent);
+  --apomo-c0: var(--sw-accent, #d9261c);
+  --apomo-c1: var(--sw-fg, #151515);
+  --apomo-c2: color-mix(in srgb, var(--sw-accent, #d9261c) 50%, var(--sw-bg, #f1eee6));
+  --apomo-c3: color-mix(in srgb, var(--sw-fg, #151515) 50%, var(--sw-bg, #f1eee6));
+  --apomo-c4: color-mix(in srgb, var(--sw-fg, #151515) 25%, var(--sw-bg, #f1eee6));
+  --apomo-c5: color-mix(in srgb, var(--sw-fg, #151515) 12%, var(--sw-bg, #f1eee6));
+  --apomo-num: "Helvetica Neue", Helvetica, Arial, "Microsoft YaHei UI", sans-serif;
+  --apomo-font: "Helvetica Neue", Helvetica, Arial, "Microsoft YaHei UI", sans-serif;
+}
+.apomo-skin-swiss .apomo-label { font-weight: 700; text-transform: uppercase; }
+.apomo-skin-swiss .apomo-time { font-size: 88px; font-weight: 700; letter-spacing: -.05em; justify-self: start; line-height: .85; }
+.apomo-skin-swiss .apomo-bar { height: 6px; background: var(--apomo-line); }
+.apomo-skin-swiss .apomo-btn { border-radius: 0; box-shadow: none; border: 1px solid var(--apomo-ink); }
+.apomo-skin-swiss .apomo-input { border-radius: 0; }
+.apomo-skin-swiss .apomo-stats { border-top: 1px solid var(--apomo-ink); }
+.apomo-skin-swiss .apomo-seg { rx: 0; }
+.apomo-skin-swiss .apomo-swatch { border-radius: 0; }
+.apomo-skin-swiss .apomo-today { font-weight: 700; }
+.apomo-modal.apomo-skin-swiss { border-radius: 0; text-align: left; border-top: 10px solid var(--apomo-accent); background: var(--apomo-paper); color: var(--apomo-ink); }
+.apomo-modal.apomo-skin-swiss .modal-content { align-items: flex-start; }
+.apomo-modal.apomo-skin-swiss .apomo-modal-mark { border-radius: 0; width: 44px; height: 44px; }
+.apomo-modal.apomo-skin-swiss .apomo-modal-title { font-size: 40px; letter-spacing: -.03em; line-height: 1; }
+
+/* =====================================================================
+   4. 侘寂纸境：纸色、细墨线、留缺口的圆相、衬线字
+   ===================================================================== */
+.apomo-skin-kanso {
+  --apomo-ink: var(--art-ink, #3a3a32);
+  --apomo-accent: var(--art-b, #b4532a);
+  --apomo-on-accent: #fbf7ef;
+  --apomo-line: color-mix(in srgb, var(--text-normal) 14%, transparent);
+  --apomo-c0: var(--art-b, #b4532a); --apomo-c1: var(--art-a, #7d8b69);
+  --apomo-c2: #8f9aa3; --apomo-c3: #c9b28a; --apomo-c4: #5b5a52; --apomo-c5: #d8d2c4;
+  --apomo-num: "Iowan Old Style", "Noto Serif CJK SC", "Songti SC", "SimSun", serif;
+  --apomo-font: "Iowan Old Style", "Noto Serif CJK SC", "Songti SC", "SimSun", serif;
+  --apomo-stroke: 3;
+}
+.apomo-view.apomo-skin-kanso { color: var(--text-normal); }
+.apomo-skin-kanso .apomo-track { stroke: transparent; }
+.apomo-skin-kanso .apomo-arc { stroke: var(--text-normal); stroke-width: 6; stroke-linecap: round; opacity: .82; }
+.apomo-skin-kanso.apomo-phase-break .apomo-arc { stroke: var(--apomo-c1); }
+.apomo-skin-kanso .apomo-time { font-weight: 400; font-size: 40px; letter-spacing: .08em; }
+.apomo-view.apomo-skin-kanso .apomo-face::after {
+  /* 朱印：右下角一枚小方印 */
+  content: "番"; position: absolute; right: 10%; bottom: 8%;
+  width: 22px; height: 22px; display: grid; place-items: center;
+  font-size: 13px; color: #fbf7ef; background: var(--apomo-accent); border-radius: 3px; transform: rotate(-6deg);
+}
+.apomo-skin-kanso .apomo-label { font-weight: 400; letter-spacing: .3em; }
+.apomo-skin-kanso .apomo-btn { border-radius: 4px; box-shadow: none; border: 1px solid color-mix(in srgb, var(--text-normal) 30%, transparent); background: transparent; }
+.apomo-skin-kanso .apomo-btn-main { background: var(--apomo-accent); color: var(--apomo-on-accent); border-color: transparent; }
+.apomo-skin-kanso .apomo-input { border-radius: 0; border: none; border-bottom: 1px solid color-mix(in srgb, var(--text-normal) 35%, transparent); background: transparent; box-shadow: none; }
+.apomo-skin-kanso .apomo-stats { border-top: 1px dashed color-mix(in srgb, var(--text-normal) 25%, transparent); }
+.apomo-skin-kanso .apomo-seg { rx: 1; opacity: .85; }
+.apomo-skin-kanso .apomo-swatch { border-radius: 50%; }
+.apomo-modal.apomo-skin-kanso { border-radius: 6px; background: var(--background-primary); border: 1px solid color-mix(in srgb, var(--text-normal) 18%, transparent); }
+.apomo-modal.apomo-skin-kanso .apomo-modal-mark { background: transparent; color: var(--text-normal); border: 3px solid var(--text-normal); border-right-color: transparent; transform: rotate(-30deg); font-size: 20px; }
+.apomo-modal.apomo-skin-kanso .apomo-modal-title { font-weight: 400; letter-spacing: .25em; }
+
+/* =====================================================================
+   5. 噪点街机：像素方块血条、等宽字、零圆角、金色 + 粉色
+   ===================================================================== */
+.apomo-skin-noise {
+  --apomo-ink: var(--px-ink, #1b1f4b);
+  --apomo-accent: var(--art-a, var(--noise-pink, #ff5fc8));
+  --apomo-on-accent: #1b1f4b;
+  --apomo-c0: var(--art-a, #ff5fc8); --apomo-c1: var(--px-gold, #f2b632);
+  --apomo-c2: var(--art-b, #39d0ff); --apomo-c3: #7cf07a; --apomo-c4: #8a6cff; --apomo-c5: #5b5f86;
+  --apomo-line: color-mix(in srgb, var(--text-normal) 18%, transparent);
+  --apomo-num: "Cascadia Mono", Consolas, monospace;
+  --apomo-font: "Cascadia Mono", Consolas, "Microsoft YaHei", monospace;
+}
+.apomo-view.apomo-skin-noise { color: var(--text-normal); }
+.apomo-view.apomo-skin-noise .apomo-face {
+  border: 3px solid var(--text-normal); padding: 12px; background: var(--background-secondary);
+  box-shadow: inset 0 0 0 3px var(--background-primary), 4px 4px 0 var(--apomo-c1);
+}
+.apomo-skin-noise .apomo-time { font-size: 52px; font-weight: 700; text-shadow: 3px 3px 0 var(--apomo-c0); }
+.apomo-skin-noise .apomo-label::before { content: "▶ "; color: var(--apomo-c1); }
+.apomo-skin-noise .apomo-label { text-transform: uppercase; }
+.apomo-skin-noise .apomo-block { height: 18px; }
+.apomo-skin-noise .apomo-block.is-on { box-shadow: inset -3px -3px 0 rgba(0, 0, 0, .22), inset 3px 3px 0 rgba(255, 255, 255, .35); }
+.apomo-skin-noise .apomo-btn { border-radius: 0; border: 2px solid var(--text-normal); box-shadow: 3px 3px 0 var(--text-normal); }
+.apomo-skin-noise .apomo-btn-main { background: var(--apomo-c1); color: #1b1f4b; }
+.apomo-skin-noise .apomo-input { border-radius: 0; border: 2px solid var(--text-normal); }
+.apomo-skin-noise .apomo-seg { rx: 0; }
+.apomo-skin-noise .apomo-swatch { border-radius: 0; }
+.apomo-skin-noise .apomo-today::before { content: "SCORE "; color: var(--apomo-c1); }
+.apomo-modal.apomo-skin-noise { border-radius: 0; border: 4px solid var(--text-normal); box-shadow: 8px 8px 0 var(--apomo-c0); animation-timing-function: steps(4); }
+.apomo-modal.apomo-skin-noise .apomo-modal-mark { border-radius: 0; background: var(--apomo-c1); color: #1b1f4b; box-shadow: inset -4px -4px 0 rgba(0, 0, 0, .25); }
+.apomo-modal.apomo-skin-noise .apomo-modal-title { text-transform: uppercase; letter-spacing: .1em; }
+.apomo-modal.apomo-skin-noise.apomo-kind-done .apomo-modal-title::after { content: " · STAGE CLEAR"; color: var(--apomo-c0); font-size: 13px; }
+
+/* =====================================================================
+   6. 以太圣所：表盘刻度、指针、金色细线、尖拱弹窗
+   ===================================================================== */
+.apomo-skin-aether {
+  --apomo-ink: var(--aether-gold, #b08d3c);
+  --apomo-accent: var(--aether-gold, var(--art-b, #b08d3c));
+  --apomo-on-accent: #fffdf6;
+  --apomo-c0: var(--aether-gold, #b08d3c); --apomo-c1: var(--art-a, #4d5b84);
+  --apomo-c2: #7fb2c9; --apomo-c3: #c98f7f; --apomo-c4: #8c7fc9; --apomo-c5: #c8c3b4;
+  --apomo-line: color-mix(in srgb, var(--aether-gold, #b08d3c) 30%, transparent);
+  --apomo-num: "Cinzel", "Trajan Pro", Georgia, "Times New Roman", serif;
+  --apomo-stroke: 2;
+}
+.apomo-view.apomo-skin-aether { color: var(--text-normal); }
+.apomo-skin-aether .apomo-arc { stroke-linecap: butt; stroke-width: 4; }
+.apomo-skin-aether .apomo-tick.is-big { stroke: var(--apomo-accent); }
+.apomo-skin-aether .apomo-time { font-size: 36px; font-weight: 400; letter-spacing: .12em; color: var(--text-normal); }
+.apomo-skin-aether .apomo-label { letter-spacing: .3em; font-weight: 400; color: var(--apomo-accent); }
+.apomo-view.apomo-skin-aether .apomo-face::before {
+  /* 尖拱轮廓 */
+  content: ""; position: absolute; inset: -6px 14% -4px;
+  border: 1px solid var(--apomo-line); border-bottom: none;
+  border-radius: 50% 50% 0 0 / 38% 38% 0 0; pointer-events: none;
+}
+.apomo-skin-aether .apomo-btn { border-radius: 999px 999px 6px 6px; border: 1px solid var(--apomo-accent); box-shadow: none; background: transparent; color: var(--text-normal); }
+.apomo-skin-aether .apomo-btn-main { background: var(--apomo-accent); color: var(--apomo-on-accent); }
+.apomo-skin-aether .apomo-input { border-radius: 8px; border-color: var(--apomo-line); }
+.apomo-skin-aether .apomo-stats { border-top: 1px solid var(--apomo-line); }
+.apomo-skin-aether .apomo-seg { rx: 3; }
+.apomo-skin-aether .apomo-swatch { transform: rotate(45deg) scale(.8); border-radius: 1px; }
+.apomo-modal.apomo-skin-aether { border-radius: 180px 180px 14px 14px / 120px 120px 14px 14px; padding-top: 34px; border: 1px solid var(--apomo-accent); background: var(--background-primary); }
+.apomo-modal.apomo-skin-aether .apomo-modal-mark { background: transparent; color: var(--apomo-accent); border: 1px solid var(--apomo-accent); box-shadow: 0 0 0 6px var(--background-primary), 0 0 0 7px var(--apomo-line); }
+.apomo-modal.apomo-skin-aether .apomo-modal-title { font-family: var(--apomo-num); font-weight: 400; letter-spacing: .2em; }
+
+/* =====================================================================
+   0.2.0（2026-12-04）：独立窗口的宽版布局、项目名显示、开始前问项目的弹窗
+   ===================================================================== */
+.apomo-view { container-type: inline-size; overflow-y: auto; display: block !important; }
+.apomo-layout { display: flex; flex-direction: column; gap: 14px; }
+.apomo-main { display: flex; flex-direction: column; gap: 14px; }
+.apomo-view.apomo-skin-swiss .apomo-main { gap: 0; }
+.apomo-view.apomo-skin-swiss .apomo-main > * { border-top: 1px solid var(--apomo-ink); padding: 10px 0; }
+.apomo-view.apomo-skin-swiss .apomo-main > .apomo-top { border-top: 6px solid var(--apomo-accent); }
+.apomo-view.apomo-skin-swiss .apomo-layout { gap: 0; }
+.apomo-view.apomo-skin-swiss .apomo-layout > .apomo-stats { border-top: 1px solid var(--apomo-ink); padding-top: 10px; }
+
+/* 宽的时候：左边计时、右边统计 */
+@container (min-width: 560px) {
+  .apomo-layout { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(240px, 1fr); column-gap: 36px; align-items: start; padding: 14px 18px; }
+  .apomo-main { position: sticky; top: 0; }
+  .apomo-layout > .apomo-stats { border-top: none; padding-top: 0; }
+  .apomo-svg { max-width: 300px; }
+  .apomo-time { font-size: 60px; }
+  .apomo-shape-bar .apomo-time { font-size: 96px; }
+  .apomo-skin-swiss .apomo-time { font-size: 120px; }
+  .apomo-skin-hype .apomo-time { font-size: 110px; }
+  .apomo-skin-noise .apomo-time { font-size: 72px; }
+  .apomo-view.apomo-skin-swiss .apomo-layout > .apomo-stats { border-top: 6px solid var(--apomo-ink); padding-top: 10px; }
+  .apomo-view.apomo-skin-hype .apomo-layout > .apomo-stats { border-top: none; border-left: 3px solid #0e0e10; padding-left: 20px; }
+}
+
+/* 项目名：一行大字，点一下改 */
+.apomo-project-label { font-size: 12px; color: var(--apomo-muted); }
+.apomo-project-name {
+  all: unset; cursor: pointer; display: block; width: 100%; box-sizing: border-box;
+  font-family: var(--apomo-font); font-size: 18px; font-weight: 600; color: var(--apomo-ink);
+  padding: 4px 0; border-bottom: 1px dashed var(--apomo-line);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.apomo-project-name::after { content: "  ✎"; font-size: 13px; color: var(--apomo-muted); }
+.apomo-project-name.is-empty { color: var(--apomo-muted); font-weight: 400; font-size: 14px; }
+.apomo-project-name:hover { border-bottom-style: solid; border-bottom-color: var(--apomo-accent); }
+
+/* 开始前问项目 */
+.apomo-ask .modal-content { align-items: stretch; text-align: left; gap: 12px; }
+.apomo-ask .apomo-modal-title { font-size: 20px; }
+.apomo-ask-input { font-size: 18px; padding: 10px 12px; height: auto; }
+.apomo-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.apomo-chip { height: auto; padding: 4px 10px; font-size: 13px; cursor: pointer; font-family: var(--apomo-font); border: 1px solid var(--apomo-line); background: transparent; box-shadow: none; color: var(--apomo-ink); }
+.apomo-chip:hover { border-color: var(--apomo-accent); color: var(--apomo-accent); }
+.apomo-chip.is-last { border-color: var(--apomo-accent); }
+.apomo-chip.is-hidden { display: none; }
+.apomo-skin-glass .apomo-chip, .apomo-skin-glass .apomo-ask-input { border-radius: 999px; }
+.apomo-skin-glass .apomo-ask-input { border-radius: 14px; }
+.apomo-skin-hype .apomo-chip { border: 2px solid #0e0e10; border-radius: 0; color: #0e0e10; background: #fff; font-weight: 700; }
+.apomo-skin-hype .apomo-chip:hover { background: var(--apomo-c1); color: #0e0e10; }
+.apomo-skin-hype .apomo-ask-input { border: 3px solid #0e0e10; border-radius: 0; background: #fff; color: #0e0e10; }
+.apomo-skin-swiss .apomo-chip { border-radius: 0; border-color: var(--apomo-ink); }
+.apomo-skin-swiss .apomo-ask-input { border-radius: 0; border: none; border-bottom: 2px solid var(--apomo-ink); font-size: 26px; font-weight: 700; padding-left: 0; background: transparent; }
+.apomo-skin-kanso .apomo-chip { border-radius: 3px; }
+.apomo-skin-kanso .apomo-ask-input { border-radius: 0; border: none; border-bottom: 1px solid var(--text-normal); background: transparent; font-family: var(--apomo-font); }
+.apomo-skin-noise .apomo-chip { border-radius: 0; border: 2px solid var(--text-normal); }
+.apomo-skin-noise .apomo-chip::before { content: "> "; color: var(--apomo-c1); }
+.apomo-skin-noise .apomo-ask-input { border-radius: 0; border: 2px solid var(--text-normal); font-family: var(--apomo-font); }
+.apomo-skin-aether .apomo-chip { border-radius: 999px 999px 4px 4px; border-color: var(--apomo-accent); }
+.apomo-skin-aether .apomo-ask-input { border-radius: 10px; border-color: var(--apomo-accent); }
+.apomo-modal.apomo-ask.apomo-skin-aether { padding-top: 40px; }
+.apomo-modal.apomo-ask.apomo-skin-aether .modal-content { align-items: center; text-align: center; }
+
+/* =====================================================================
+   0.3.0（2026-12-04）：迷你悬浮窗
+   悬浮窗所在窗口的 body 带 apomo-float-window：藏起 Obsidian 的标题栏和标签栏，
+   悬浮窗铺满整个窗口、盖住皮肤插件在这个窗口里画的装饰。
+   ===================================================================== */
+body.apomo-float-window .workspace-tab-header-container,
+body.apomo-float-window .view-header,
+body.apomo-float-window .titlebar { display: none !important; }
+body.apomo-float-window { overflow: hidden; background: var(--background-primary); }
+
+.apomo-float {
+  display: flex !important; flex-direction: column; height: 100%;
+  padding: 0 !important; overflow: hidden;
+  background: var(--apomo-paper); color: var(--apomo-ink);
+  font-family: var(--apomo-font);
+  --apomo-ink: var(--text-normal); --apomo-paper: var(--background-primary);
+  --apomo-muted: var(--text-muted); --apomo-accent: var(--interactive-accent); --apomo-on-accent: var(--text-on-accent);
+  --apomo-line: var(--background-modifier-border);
+  --apomo-c2: var(--color-blue);
+  --apomo-font: var(--font-interface); --apomo-num: var(--font-interface);
+  --apomo-frame: var(--apomo-ink);
+  --apomo-mark: var(--apomo-accent);
+  border: 1px solid var(--apomo-frame);
+}
+
+/* 0.3.2：只有真的在弹出窗口里（is-popout）才铺满整个窗口、盖住其他东西；在主窗口里就是普通面板 */
+body.apomo-float-window .apomo-float.is-popout { position: fixed !important; inset: 0; z-index: 10000; }
+.apomo-fbar.is-dragging { cursor: grabbing; }
+
+/* 标题栏：整条可拖动，按钮不可拖 */
+.apomo-fbar {
+  -webkit-app-region: drag; user-select: none;
+  flex: 0 0 auto; height: 33px; box-sizing: border-box;
+  display: flex; align-items: center; gap: 8px; padding: 0 6px 0 11px;
+  border-bottom: 1px solid var(--apomo-frame);
+}
+body.mod-macos .apomo-fbar { padding-left: 76px; } /* 给苹果的红绿灯留位置 */
+.apomo-float.is-collapsed .apomo-fbar { border-bottom: none; height: 100%; }
+.apomo-fmark { width: 11px; height: 11px; background: var(--apomo-mark); transform: rotate(45deg); flex: 0 0 auto; }
+.apomo-ftitle { flex: 1; min-width: 0; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.apomo-ftime-mini { font-variant-numeric: tabular-nums; }
+.apomo-fctrls { display: flex; gap: 4px; -webkit-app-region: no-drag; }
+.apomo-fbtn {
+  all: unset; -webkit-app-region: no-drag; cursor: pointer;
+  width: 22px; height: 22px; display: grid; place-items: center; box-sizing: border-box;
+  font-size: 15px; font-weight: 700; line-height: 1; color: var(--apomo-ink);
+  border: 1px solid var(--apomo-frame);
+}
+.apomo-fbtn:hover { background: var(--apomo-ink); color: var(--apomo-paper); }
+
+/* 主体 */
+.apomo-fbody { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding: 10px 14px; gap: 8px; overflow: hidden; }
+.apomo-fface { width: 100%; }
+.apomo-float .apomo-time { font-size: 48px; }
+.apomo-float .apomo-svg { max-width: 170px; margin: 0 auto; }
+.apomo-float .apomo-shape-bar .apomo-time { font-size: 60px; }
+.apomo-float .apomo-blocks { grid-template-columns: repeat(15, 1fr); }
+
+/* 底栏 */
+.apomo-ffoot {
+  flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  height: 32px; padding: 0 6px 0 12px; box-sizing: border-box;
+  border-top: 1px solid var(--apomo-frame); font-size: 13px; color: var(--apomo-muted);
+}
+.apomo-flabel { all: unset; cursor: pointer; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; color: var(--apomo-muted); }
+.apomo-flabel:hover { color: var(--apomo-ink); }
+.apomo-facts { display: flex; gap: 4px; }
+.apomo-fact { all: unset; cursor: pointer; padding: 2px 8px; font-size: 13px; font-weight: 600; color: var(--apomo-ink); border: 1px solid transparent; }
+.apomo-fact:first-child { background: var(--apomo-accent); color: var(--apomo-on-accent); }
+.apomo-fact:hover { border-color: var(--apomo-frame); }
+
+/* 问项目、提醒 */
+.apomo-fq { font-size: 17px; font-weight: 700; }
+.apomo-fsub { font-size: 13px; color: var(--apomo-muted); line-height: 1.5; }
+.apomo-finput { font-size: 15px !important; padding: 6px 8px !important; }
+.apomo-float .apomo-chips { gap: 4px; max-height: 64px; overflow: hidden; }
+.apomo-float .apomo-chip { font-size: 12px; padding: 2px 8px; }
+.apomo-fnotice { align-items: flex-start; }
+.apomo-fnotice .apomo-modal-mark { width: 34px; height: 34px; font-size: 17px; border-radius: 50%; display: grid; place-items: center; background: var(--apomo-accent); color: var(--apomo-on-accent); }
+.apomo-fnotice.apomo-kind-next .apomo-modal-mark { background: var(--apomo-c2); }
+.apomo-float.has-notice .apomo-fbody { animation: apomo-pop .32s cubic-bezier(.2, .9, .3, 1.2); }
+
+/* ---------- 六款皮肤 ---------- */
+/* 国际主义：照「N°01 波格」模块——纸色底、1px 黑框、绿方块、底部灰字 */
+.apomo-float.apomo-skin-swiss {
+  --apomo-paper: var(--sw-bg, #ecebe3); --apomo-ink: var(--sw-fg, #151515);
+  --apomo-frame: var(--sw-fg, #151515); --apomo-mark: var(--sw-accent, #0f7a4f);
+  --apomo-muted: color-mix(in srgb, var(--sw-fg, #151515) 55%, transparent);
+}
+.apomo-float.apomo-skin-swiss .apomo-fmark { width: 12px; height: 12px; }
+.apomo-float.apomo-skin-swiss .apomo-fno { font-weight: 700; }
+.apomo-float.apomo-skin-swiss .apomo-time { font-size: 72px; letter-spacing: -.05em; line-height: .85; }
+.apomo-float.apomo-skin-swiss .apomo-fact { border-radius: 0; }
+.apomo-float.apomo-skin-swiss .apomo-fface { gap: 12px; }
+
+/* 毛玻璃：圆角、柔色描边、圆形按钮 */
+.apomo-float.apomo-skin-glass {
+  --apomo-frame: color-mix(in srgb, var(--g-c1, #8fb8ff) 60%, transparent);
+  --apomo-mark: var(--g-accent, var(--interactive-accent));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--background-primary) 92%, var(--g-c1, #8fb8ff));
+}
+.apomo-float.apomo-skin-glass .apomo-fmark { border-radius: 50%; transform: none; background: linear-gradient(135deg, var(--g-c1, #8fb8ff), var(--g-c3, #b9a5ff)); }
+.apomo-float.apomo-skin-glass .apomo-fbtn { border-radius: 50%; border-color: transparent; background: color-mix(in srgb, var(--apomo-ink) 8%, transparent); }
+.apomo-float.apomo-skin-glass .apomo-fact { border-radius: 999px; }
+.apomo-float.apomo-skin-glass .apomo-time { font-weight: 300; }
+
+/* 潮酷：粗黑框、荧光底、Impact */
+.apomo-float.apomo-skin-hype {
+  --apomo-paper: var(--hy-a, #d4f55c); --apomo-ink: #0e0e10; --apomo-frame: #0e0e10;
+  --apomo-mark: var(--hy-b, #ff4d9d); --apomo-muted: #0e0e10;
+  --apomo-accent: #0e0e10; --apomo-on-accent: var(--hy-a, #d4f55c);
+  border-width: 3px;
+}
+.apomo-float.apomo-skin-hype .apomo-fbar { background: #0e0e10; color: var(--hy-a, #d4f55c); border-bottom-width: 3px; }
+.apomo-float.apomo-skin-hype .apomo-ftitle { font-family: var(--hy-display, Impact, sans-serif); font-weight: 400; font-size: 17px; letter-spacing: .04em; }
+.apomo-float.apomo-skin-hype .apomo-fbtn { color: var(--hy-a, #d4f55c); border: 2px solid var(--hy-a, #d4f55c); }
+.apomo-float.apomo-skin-hype .apomo-fmark { transform: none; border-radius: 50%; }
+.apomo-float.apomo-skin-hype .apomo-ffoot { border-top-width: 3px; font-weight: 700; }
+.apomo-float.apomo-skin-hype .apomo-fact { border: 2px solid #0e0e10; }
+.apomo-float.apomo-skin-hype .apomo-time { font-size: 76px; }
+.apomo-float.apomo-skin-hype .apomo-bar { background: #fff; }
+
+/* 侘寂：纸色、细线、朱色小印当标记 */
+.apomo-float.apomo-skin-kanso {
+  --apomo-frame: color-mix(in srgb, var(--text-normal) 30%, transparent);
+  --apomo-mark: var(--art-b, #b4532a);
+  --apomo-ink: var(--text-normal);
+}
+.apomo-float.apomo-skin-kanso .apomo-fmark { transform: rotate(-6deg); border-radius: 2px; }
+.apomo-float.apomo-skin-kanso .apomo-ftitle { font-weight: 400; letter-spacing: .15em; }
+.apomo-float.apomo-skin-kanso .apomo-fbtn { border: none; font-weight: 400; }
+.apomo-float.apomo-skin-kanso .apomo-ffoot { border-top-style: dashed; }
+.apomo-float.apomo-skin-kanso .apomo-fact { border-radius: 3px; font-weight: 400; }
+.apomo-float.apomo-skin-kanso .apomo-fact:first-child { background: var(--art-b, #b4532a); color: #fbf7ef; }
+
+/* 街机：像素框、金色标记、等宽字 */
+.apomo-float.apomo-skin-noise {
+  --apomo-frame: var(--text-normal); --apomo-mark: var(--px-gold, #f2b632);
+  border-width: 3px;
+}
+.apomo-float.apomo-skin-noise .apomo-fbar { background: var(--px-ink, #1b1f4b); color: #fff; border-bottom-width: 3px; }
+.apomo-float.apomo-skin-noise .apomo-fmark { transform: none; box-shadow: inset -3px -3px 0 rgba(0, 0, 0, .3); }
+.apomo-float.apomo-skin-noise .apomo-fbtn { color: #fff; border: 2px solid #fff; }
+.apomo-float.apomo-skin-noise .apomo-ftitle { text-transform: uppercase; letter-spacing: .06em; }
+.apomo-float.apomo-skin-noise .apomo-ffoot { border-top-width: 3px; }
+.apomo-float.apomo-skin-noise .apomo-fact:first-child { background: var(--px-gold, #f2b632); color: #1b1f4b; }
+.apomo-float.apomo-skin-noise .apomo-time { text-shadow: 2px 2px 0 var(--art-a, #ff5fc8); }
+
+/* 圣所：金线、尖拱顶、菱形标记 */
+.apomo-float.apomo-skin-aether {
+  --apomo-frame: var(--aether-gold, #b08d3c); --apomo-mark: var(--aether-gold, #b08d3c);
+  border-radius: 120px 120px 8px 8px / 60px 60px 8px 8px;
+}
+.apomo-float.apomo-skin-aether .apomo-fbar { border-bottom: none; justify-content: center; padding-top: 6px; }
+.apomo-float.apomo-skin-aether .apomo-ftitle { flex: 0 1 auto; font-weight: 400; letter-spacing: .2em; }
+.apomo-float.apomo-skin-aether .apomo-fctrls { position: absolute; right: 18px; top: 26px; }
+.apomo-float.apomo-skin-aether .apomo-fbtn { border-radius: 50%; border-color: var(--apomo-frame); width: 18px; height: 18px; font-size: 12px; }
+.apomo-float.apomo-skin-aether.is-collapsed { border-radius: 8px; }
+.apomo-float.apomo-skin-aether.is-collapsed .apomo-fctrls { position: static; }
+.apomo-float.apomo-skin-aether .apomo-fact { border-radius: 999px 999px 4px 4px; }
+.apomo-float.apomo-skin-aether .apomo-svg { max-width: 150px; }
+
+/* =====================================================================
+   0.3.3（2026-12-04）：悬浮窗内容全部居中（毛玻璃的模糊、透明在 0.3.7 删掉了）
+   ===================================================================== */
+/* 标题栏：标记 + 标题作为一组居中，− × 固定在右边 */
+.apomo-fbar { position: relative; justify-content: center; padding: 0 58px; }
+body.mod-macos .apomo-fbar { padding-left: 76px; }
+.apomo-ftitle { flex: 0 1 auto; text-align: center; }
+.apomo-fctrls { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); }
+.apomo-float.apomo-skin-aether .apomo-fctrls { top: 26px; right: 18px; transform: none; }
+.apomo-float.apomo-skin-aether.is-collapsed .apomo-fctrls { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); }
+
+/* 主体：倒计时、进度、问项目、提醒都居中 */
+.apomo-fbody { align-items: center; text-align: center; }
+.apomo-fface { justify-items: center; }
+.apomo-float .apomo-time { justify-self: center !important; text-align: center; width: 100%; }
+.apomo-float .apomo-shape-bar, .apomo-float .apomo-shape-blocks { width: 100%; justify-items: stretch; }
+.apomo-float .apomo-shape-bar .apomo-time, .apomo-float .apomo-shape-blocks .apomo-time { justify-self: center !important; }
+.apomo-float .apomo-bar-fill { transform-origin: center; }
+.apomo-float .apomo-chips { justify-content: center; }
+.apomo-float .apomo-finput { text-align: center; width: 100%; }
+.apomo-fnotice { align-items: center !important; }
+
+/* 底栏：状态和按钮作为一组居中 */
+.apomo-ffoot { justify-content: center; gap: 10px; padding: 0 8px; }
+.apomo-flabel { flex: 0 1 auto; }
+
+/* =====================================================================
+   0.3.5（2026-12-04）
+   ===================================================================== */
+/* 悬浮窗所在窗口里，皮肤插件画的装饰（侘寂的町屋线稿和「侘寂」印、圣所的光晕等）全部藏掉，
+   只留通向悬浮窗的那几层容器和悬浮窗本身 */
+body.apomo-float-window:not(.skin-aether) > *:not(.app-container) { display: none !important; }
+body.apomo-float-window:not(.skin-aether)::before, body.apomo-float-window:not(.skin-aether)::after,
+body.apomo-float-window:not(.skin-aether) .app-container::before, body.apomo-float-window:not(.skin-aether) .app-container::after { display: none !important; }
+body.apomo-float-window:not(.skin-aether) .app-container *:not(:has(.apomo-float)):not(.apomo-float):not(.apomo-float *) { display: none !important; }
+body.apomo-float-window:not(.skin-aether) .app-container *:not(.apomo-float):not(.apomo-float *)::before,
+body.apomo-float-window:not(.skin-aether) .app-container *:not(.apomo-float):not(.apomo-float *)::after { display: none !important; }
+
+/* 底栏留够高度，按钮不贴窗口边 */
+.apomo-ffoot { height: 40px; padding: 0 14px 2px; }
+.apomo-fact { line-height: 1.5; }
+
+/* 毛玻璃：按钮颜色锁定，不让皮肤自己的按钮样式盖掉（0.3.4 第一个按钮的字看不见） */
+.apomo-float.apomo-skin-glass { border-radius: 0; }
+.apomo-float.apomo-skin-glass .apomo-ffoot { padding: 0 16px 4px; }
+.apomo-float.apomo-skin-glass .apomo-fact {
+  background: rgba(255, 255, 255, .62) !important; color: #1d1d1f !important;
+  border: 1px solid rgba(0, 0, 0, .12) !important; box-shadow: none !important;
+  height: auto !important; min-height: 0 !important; padding: 2px 12px !important; border-radius: 999px !important;
+}
+.apomo-float.apomo-skin-glass .apomo-fact:first-child { background: var(--g-accent, #0a84ff) !important; color: #fff !important; border-color: transparent !important; }
+.apomo-float.apomo-skin-glass .apomo-fbtn { box-shadow: none !important; background: rgba(0, 0, 0, .06) !important; color: #1d1d1f !important; }
+body.theme-dark .apomo-float.apomo-skin-glass .apomo-fact { background: rgba(255, 255, 255, .14) !important; color: #f5f5f7 !important; border-color: rgba(255, 255, 255, .18) !important; }
+body.theme-dark .apomo-float.apomo-skin-glass .apomo-fbtn { background: rgba(255, 255, 255, .12) !important; color: #f5f5f7 !important; }
+
+/* 圣所：表盘中等大小（0.3.6 从 224 调回 186）；圣所不藏皮肤的背景花纹（见上面 :not(.skin-aether)） */
+.apomo-float.apomo-skin-aether .apomo-fbody { padding: 2px 6px; }
+.apomo-float.apomo-skin-aether .apomo-svg { max-width: 186px; width: 100%; }
+.apomo-float.apomo-skin-aether .apomo-time { font-size: 46px; }
+
+/* 侘寂：不要线稿装饰，改在字上做文章——
+   旧式数字（高低错落的衬线数字）做倒计时，左边竖排两个字，右下角一枚朱印；圆相淡下去让字做主角 */
+.apomo-fvert, .apomo-fseal { display: none; }
+.apomo-float.apomo-skin-kanso {
+  --apomo-font: "Source Han Serif SC", "Noto Serif CJK SC", "思源宋体", "Songti SC", "STSong", "SimSun", serif;
+}
+.apomo-float.apomo-skin-kanso .apomo-ffoot { border-top-style: solid; }
+.apomo-float.apomo-skin-kanso .apomo-ftitle { font-family: var(--apomo-font); font-weight: 400; letter-spacing: .3em; }
+.apomo-float.apomo-skin-kanso .apomo-fno { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-style: italic; letter-spacing: .05em; }
+.apomo-float.apomo-skin-kanso .apomo-fface { position: relative; }
+.apomo-float.apomo-skin-kanso .apomo-time {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-weight: 400; font-size: 60px; letter-spacing: .03em;
+  font-variant-numeric: oldstyle-nums tabular-nums; font-feature-settings: "onum" 1, "tnum" 1;
+}
+.apomo-float.apomo-skin-kanso .apomo-arc { opacity: .35; stroke-width: 4; }
+.apomo-float.apomo-skin-kanso .apomo-fvert {
+  display: block; position: absolute; left: 7%; top: 50%; transform: translateY(-50%);
+  writing-mode: vertical-rl; font-family: var(--apomo-font); font-size: 15px; letter-spacing: .6em;
+  color: var(--text-muted); padding-left: 7px; border-left: 1px solid color-mix(in srgb, var(--text-normal) 30%, transparent);
+}
+.apomo-float.apomo-skin-kanso .apomo-fseal {
+  display: grid; place-items: center; position: absolute; right: 9%; bottom: 12%;
+  width: 24px; height: 24px; border-radius: 3px; transform: rotate(-5deg);
+  background: var(--art-b, #b4532a); color: #fbf7ef; font-family: var(--apomo-font); font-size: 14px; line-height: 1;
+}
+.apomo-float.apomo-skin-kanso .apomo-flabel { letter-spacing: .18em; font-family: var(--apomo-font); }
+.apomo-float.apomo-skin-kanso .apomo-fact { font-family: var(--apomo-font); letter-spacing: .15em; }

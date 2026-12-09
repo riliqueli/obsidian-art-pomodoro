@@ -1,0 +1,10 @@
+{
+  "id": "art-pomodoro",
+  "name": "Art Pomodoro",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Focus timer with Web Audio chimes, floating always-on-top pop-out window, multi-device Markdown logs, and adaptive styling for Skin Switcher.",
+  "author": "riliqueli",
+  "authorUrl": "https://github.com/riliqueli",
+  "isDesktopOnly": false
+}

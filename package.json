@@ -1,0 +1,32 @@
+{
+  "name": "obsidian-art-pomodoro",
+  "version": "1.0.0",
+  "description": "Artistic Pomodoro timer plugin for Obsidian with Web Audio chimes, floating pop-out window, multi-device Markdown logs, and adaptive styling for Skin Switcher.",
+  "main": "main.js",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "pretest": "npm run build",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "obsidian",
+    "obsidian-plugin",
+    "pomodoro",
+    "timer",
+    "focus",
+    "productivity"
+  ],
+  "author": "riliqueli",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/riliqueli/obsidian-art-pomodoro.git"
+  },
+  "bugs": {
+    "url": "https://github.com/riliqueli/obsidian-art-pomodoro/issues"
+  },
+  "homepage": "https://github.com/riliqueli/obsidian-art-pomodoro#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
