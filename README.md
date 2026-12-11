@@ -8,6 +8,8 @@
 
 **Art Pomodoro** is a zero-dependency Obsidian Pomodoro focus timer featuring **synthesized Web Audio chimes**, an **always-on-top floating pop-out window**, **conflict-free multi-device Markdown logs & visual charts**, and **automatic visual adaptation** for all 6 skins of **[Skin Switcher](https://github.com/riliqueli/obsidian-skin-switcher)** (while also looking great standalone on any Obsidian theme).
 
+![Art Pomodoro Auto-Adapting Across All Six Light Skins](https://raw.githubusercontent.com/riliqueli/obsidian-art-pomodoro/main/docs/demos/05-art-pomodoro-light-sync.gif)
+
 ---
 
 ## Key Features
@@ -76,6 +78,13 @@ npm run build
 # Run i18n parity, log parser, manifest, and Obsidian compliance checks
 npm test
 ```
+
+## More Open-Source Tools by riliqueli
+
+- **[Skin Switcher](https://github.com/riliqueli/obsidian-skin-switcher)** — 6 graphic-designer-crafted Obsidian UI skins with 53 palettes, View Transitions, weather FX, and interactive widgets.
+- **[RefBoard](https://github.com/riliqueli/refboard)** — Open-source visual reference board (PureRef alternative) with native desktop drag-out and free self-hosted Cloudflare cloud sync for tablet S Pen sketching.
+- **[DailyPress](https://github.com/riliqueli/dailypress)** — Self-hosted editorial PWA reader with SM-2 spaced repetition and byte-faithful Obsidian writeback.
+- **[AI Workspace Switcher](https://github.com/riliqueli/ai-workspace-switcher)** — Zero-dependency local AI CLI workspace switcher & Cloudflare Free-Tier quota monitor.
 
 ## License
 

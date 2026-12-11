@@ -8,6 +8,8 @@
 
 **Art Pomodoro** 是一款零依赖的 Obsidian 番茄专注计时插件，内置 **Web Audio 实时合成提示音**、**桌面端总在最前悬浮窗**、**多设备零冲突 Markdown 日志与统计图表**，并可与 **[Skin Switcher（皮肤切换）](https://github.com/riliqueli/obsidian-skin-switcher)** 的全部 6 套皮肤无缝联动（不装皮肤插件也可在任意主题下独立使用）。
 
+![Art Pomodoro 随 6 套浅色皮肤自动联动演示](https://raw.githubusercontent.com/riliqueli/obsidian-art-pomodoro/main/docs/demos/05-art-pomodoro-light-sync.gif)
+
 ---
 
 ## 核心特性
@@ -75,6 +77,13 @@ npm run build
 # 运行双语键完整性、日志解析、manifest 与 Obsidian 审核合规测试
 npm test
 ```
+
+## 更多开源工具（riliqueli）
+
+- **[Skin Switcher（皮肤切换）](https://github.com/riliqueli/obsidian-skin-switcher)** — 6 套平面设计师打造的 Obsidian 艺术皮肤，内置 53 套配色、笔记转场、动态天气与互动小装置。
+- **[RefBoard](https://github.com/riliqueli/refboard)** — 开源视觉参考图画板（PureRef 开源替代），支持桌面原图直接外拖进 PS/Blender 与基于 Cloudflare 免费层的平板 S Pen 云同步。
+- **[DailyPress](https://github.com/riliqueli/dailypress)** — 自托管杂志感离线 PWA 阅读器，支持 SM-2 间隔重复与 Obsidian 字节级无损回写。
+- **[AI Workspace Switcher](https://github.com/riliqueli/ai-workspace-switcher)** — 零依赖本地 AI 工作区切换器与 Cloudflare 免费层用量看板。
 
 ## 开源协议
 
