@@ -6,7 +6,7 @@
 [![Obsidian](https://img.shields.io/badge/Obsidian-1.4.0%2B-7c3aed.svg)](https://obsidian.md)
 [![Dependencies](https://img.shields.io/badge/Runtime%20Dependencies-0-16a34a.svg)](#本地开发与构建)
 
-**Art Pomodoro** 是一款零依赖的 Obsidian 番茄专注计时插件，内置 **Web Audio 实时合成提示音**、**桌面端总在最前悬浮窗**、**多设备零冲突 Markdown 日志与统计图表**，并可与 **[Skin Switcher（皮肤切换）](https://github.com/riliqueli/obsidian-skin-switcher)** 的全部 6 套皮肤无缝联动（不装皮肤插件也可在任意主题下独立使用）。
+**Art Pomodoro** 是一款零依赖的 Obsidian 番茄专注计时插件，内置 **Web Audio 实时合成提示音**、**桌面端总在最前悬浮窗**、**按设备分文件的 Markdown 日志与汇总统计图表**，并可与 **[Skin Switcher（皮肤切换）](https://github.com/riliqueli/obsidian-skin-switcher)** 的全部 6 套皮肤无缝联动（不装皮肤插件也可在任意主题下独立使用）。
 
 ![Art Pomodoro 随 6 套浅色皮肤自动联动演示](https://raw.githubusercontent.com/riliqueli/obsidian-art-pomodoro/main/docs/demos/05-art-pomodoro-light-sync.gif)
 
@@ -19,9 +19,9 @@
 - **桌面端总在最前迷你悬浮窗**：
   - 支持将番茄钟以无边框迷你悬浮窗置顶在任意软件上方，可拖拽、一键折叠为单行细条、记住位置，Obsidian 最小化后依然稳定计时与提醒。
   - 开始前的项目选择与结束提醒直接内嵌在悬浮窗内，不会被其他软件挡住。
-- **多设备零同步冲突设计**：
-  - 进行中的计时状态保存在本机 `localStorage`，不触发云同步冲突；
-  - 已完成的番茄按设备分别追加至 `<记录文件夹>/番茄记录-<设备名>.md`（或英文模式下的 `Pomodoro-<设备名>.md`），统计图会自动合并所有设备的记录（并同时兼容中英文日志格式）。
+- **按设备分文件的多设备同步设计**：
+  - 进行中的计时状态保存在本机 `localStorage`，避免同步工具争抢运行中状态；
+  - 已完成的番茄按设备标识分别追加至 `<记录文件夹>/番茄记录-<设备名>.md`（或英文模式下的 `Pomodoro-<设备名>.md`），减少多设备同步冲突；同步到同一库后，统计图会自动合并所有设备的记录（并同时兼容中英文日志格式）。
 - **项目快速标注与可视化统计**：
   - 开始前一键点选近期项目标签或直接键入筛选；内置 7 天 / 30 天分项目堆叠柱状图与今日汇总。
 - **中英双语自适应**：
@@ -31,9 +31,9 @@
 
 ## 安装方式
 
-### 方式一：Obsidian 社区插件市场（上架后）
-1. 打开 **设置 → 第三方插件 → 浏览**。
-2. 搜索 **Art Pomodoro**，点击安装并启用。
+### 方式一：Obsidian 官方社区插件目录（已上线）
+1. 打开 **[Obsidian Community · Art Pomodoro](https://community.obsidian.md/plugins/art-pomodoro)**，点击 **Add to Obsidian**（客户端兼容目录同步后也可在「第三方插件 → 浏览」直接搜索）。
+2. 在 **设置 → 第三方插件** 中启用 **Art Pomodoro**。
 
 ### 方式二：通过 BRAT 安装测试
 1. 安装社区插件 [BRAT](https://github.com/TfTHacker/obsidian42-brat)。

@@ -6,7 +6,7 @@
 [![Obsidian](https://img.shields.io/badge/Obsidian-1.4.0%2B-7c3aed.svg)](https://obsidian.md)
 [![Dependencies](https://img.shields.io/badge/Runtime%20Dependencies-0-16a34a.svg)](#development)
 
-**Art Pomodoro** is a zero-dependency Obsidian Pomodoro focus timer featuring **synthesized Web Audio chimes**, an **always-on-top floating pop-out window**, **conflict-free multi-device Markdown logs & visual charts**, and **automatic visual adaptation** for all 6 skins of **[Skin Switcher](https://github.com/riliqueli/obsidian-skin-switcher)** (while also looking great standalone on any Obsidian theme).
+**Art Pomodoro** is a zero-dependency Obsidian Pomodoro focus timer featuring **synthesized Web Audio chimes**, an **always-on-top floating pop-out window**, **per-device Markdown logs & merged visual charts**, and **automatic visual adaptation** for all 6 skins of **[Skin Switcher](https://github.com/riliqueli/obsidian-skin-switcher)** (while also looking great standalone on any Obsidian theme).
 
 ![Art Pomodoro Auto-Adapting Across All Six Light Skins](https://raw.githubusercontent.com/riliqueli/obsidian-art-pomodoro/main/docs/demos/05-art-pomodoro-light-sync.gif)
 
@@ -20,9 +20,9 @@
 - **Always-On-Top Floating Window (Desktop):**
   - Open a compact, draggable, collapsible floating timer window that stays visible above drawing apps, browsers, or IDEs even when Obsidian is minimized.
   - Project prompts and break completion notices render directly inside the floating window so they never get hidden behind other apps.
-- **Conflict-Free Multi-Device Markdown Logs:**
-  - Active countdown state stays local per device (`localStorage`) so syncing never causes timer conflicts.
-  - Completed sessions are appended to plain Markdown files (`<folder>/Pomodoro-<device>.md`), one file per device; the built-in 7-day and 30-day stacked bar chart merges logs from all your synced devices automatically.
+- **Per-Device Multi-Device Markdown Logs:**
+  - Active countdown state stays local per device (`localStorage`) so syncing doesn't fight over live timer state.
+  - Completed sessions are appended to plain Markdown files (`<folder>/Pomodoro-<device>.md`), one file per device label to minimize sync conflicts; the built-in 7-day and 30-day stacked bar chart merges logs from all your synced devices automatically.
 - **Quick Project Tagging & History Chips:**
   - Prompts for your current task on start with one-click recent project chips and instant filtering.
 - **Bilingual UI (English & 简体中文):**
@@ -32,9 +32,9 @@
 
 ## Installation
 
-### Option 1: Obsidian Community Plugins *(once listed)*
-1. Open **Settings -> Community plugins -> Browse**.
-2. Search for **Art Pomodoro**, click **Install**, and **Enable**.
+### Option 1: Obsidian Community Directory *(Live)*
+1. Open **[Art Pomodoro on Obsidian Community](https://community.obsidian.md/plugins/art-pomodoro)** and click **Add to Obsidian** (or install inside Obsidian once your client directory syncs).
+2. Enable **Art Pomodoro** in **Settings -> Community plugins**.
 
 ### Option 2: BRAT (Beta Reviewers Auto-update Tester)
 1. Install the [BRAT](https://github.com/TfTHacker/obsidian42-brat) community plugin.
